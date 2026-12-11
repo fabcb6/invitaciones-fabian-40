@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20150f" />
+    <meta name="description" content="Invitación personalizada al cumpleaños número 40 de Fabián." />
+    <title>Una invitación especial · Fabián cumple 40</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #20150f;
+        --paper: #f5e8cc;
+        --paper-deep: #ead8b5;
+        --gold: #e4b968;
+        --red: #9d4935;
+        --muted: #b8a58c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--paper);
+        background-color: #eee7d8;
+        background-image:
+          radial-gradient(ellipse 9% 15% at 8% 13%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 13% 8% at 34% 6%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 8% 13% at 71% 17%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 15% 10% at 94% 4%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 12% 18% at 19% 62%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 16% 9% at 52% 53%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 8% 15% at 87% 68%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 13% 9% at 6% 95%, #28231e 96%, transparent 100%),
+          radial-gradient(ellipse 10% 17% at 67% 94%, #28231e 96%, transparent 100%);
+        background-size: 520px 430px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .page { width: min(1080px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 54px; }
+      .topline { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .72rem; letter-spacing: .19em; text-transform: uppercase; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #87663d; border-radius: 50%; color: var(--gold); font-family: Rye, serif; font-size: .8rem; }
+      .hero { position: relative; overflow: hidden; margin-top: 25px; min-height: 410px; display: grid; place-items: center; text-align: center; border: 1px solid rgba(40,35,30,.5); border-radius: 5px; background-color: #eee7d8; background-image: radial-gradient(ellipse 13% 28% at 8% 25%, #28231e 96%, transparent 100%), radial-gradient(ellipse 18% 13% at 33% 6%, #28231e 96%, transparent 100%), radial-gradient(ellipse 11% 22% at 76% 17%, #28231e 96%, transparent 100%), radial-gradient(ellipse 19% 12% at 98% 47%, #28231e 96%, transparent 100%), radial-gradient(ellipse 17% 26% at 23% 91%, #28231e 96%, transparent 100%), radial-gradient(ellipse 13% 21% at 88% 88%, #28231e 96%, transparent 100%); }
+      .hero::before, .hero::after { content: "✦"; position: absolute; color: rgba(228,185,104,.46); font-size: 2rem; }
+      .hero::before { top: 34px; left: 8%; } .hero::after { bottom: 36px; right: 8%; }
+      .hero-inner { position: relative; z-index: 1; padding: 42px clamp(24px, 5vw, 56px); border: 1px solid rgba(228,185,104,.55); border-radius: 4px; background: rgba(32,21,15,.92); box-shadow: 0 12px 35px rgba(0,0,0,.28); }
+      .eyebrow { color: var(--gold); font-size: .74rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+      h1 { margin: 18px 0 8px; font: clamp(3rem, 8vw, 6.8rem)/.98 Rye, Georgia, serif; color: #f8edda; text-shadow: 0 4px 24px rgba(0,0,0,.4); }
+      h1 span { display: block; margin-top: 12px; color: var(--gold); font-size: .55em; }
+      .hero-subtitle { margin: 21px 0 0; color: #e9d8bd; font-size: clamp(1rem, 2.2vw, 1.2rem); }
+      .ticket { display: inline-flex; gap: 8px; align-items: center; margin-top: 28px; padding: 11px 16px; border: 1px solid rgba(228,185,104,.48); border-radius: 999px; color: var(--gold); font-size: .83rem; }
+      .ticket strong { color: #fff1d7; }
+      .layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; margin-top: 20px; }
+      .card { color: var(--ink); background: var(--paper); border-radius: 5px; padding: clamp(22px, 4vw, 36px); box-shadow: 0 15px 50px rgba(0,0,0,.18); }
+      .card h2 { margin: 0 0 20px; color: #56351e; font: 1.8rem Rye, Georgia, serif; }
+      .invite-note { margin: 0 0 23px; color: #6a5944; line-height: 1.65; }
+      .guest-name { color: #8c402d; font-weight: 700; }
+      .details { display: grid; gap: 15px; }
+      .detail { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+      .icon { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #c9ae7e; border-radius: 50%; color: #88532c; }
+      .detail b { display: block; margin-bottom: 3px; color: #4c2f1b; font-size: .9rem; }
+      .detail span { color: #76634a; font-size: .89rem; line-height: 1.45; }
+      .rsvp-card { background: #fbf3e4; }
+      .quota { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -2px 0 20px; padding: 13px 15px; border: 1px solid #ddc89f; background: #f4e5c6; color: #634222; font-size: .87rem; }
+      .quota b { color: #8b452e; }
+      label { display: block; margin: 16px 0 7px; color: #563c25; font-size: .82rem; font-weight: 700; }
+      input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #d4c09b; border-radius: 3px; padding: 11px 12px; color: #392a1a; background: #fffaf0; font: inherit; }
+      textarea { min-height: 78px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid #c18a45; outline-offset: 1px; }
+      .hint { margin: 6px 0 0; color: #867359; font-size: .75rem; line-height: 1.45; }
+      .activity-options { display: grid; gap: 10px; margin-top: 16px; }
+      .activity-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid #dfcfad; border-radius: 3px; background: #f7edda; color: #5e482e; font-size: .82rem; line-height: 1.4; cursor: pointer; }
+      .activity-option input { flex: 0 0 18px; width: 18px; min-height: 18px; height: 18px; margin: 1px 0 0; accent-color: #88442e; }
+      .submit { width: 100%; margin-top: 21px; min-height: 49px; border: 0; border-radius: 3px; background: #88442e; color: #fff4dd; font: 1rem Rye, Georgia, serif; letter-spacing: .03em; cursor: pointer; }
+      .submit:hover { background: #713522; }
+      .submit:disabled { cursor: not-allowed; opacity: .6; }
+      .status { display: none; margin-top: 13px; padding: 12px; border-left: 3px solid #a97131; background: #f0dfbd; color: #604420; font-size: .84rem; line-height: 1.5; }
+      .status.visible { display: block; }
+      .footer { padding: 25px 8px 0; text-align: center; color: #9d8a72; font-size: .75rem; }
+      .footer strong { color: var(--gold); font-weight: 500; }
+      @media (max-width: 720px) {
+        .page { width: min(100% - 24px, 560px); padding-top: 17px; }
+        .topline { font-size: .61rem; letter-spacing: .12em; }
+        .hero { min-height: 355px; margin-top: 18px; }
+        .layout { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+        .ticket { font-size: .75rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topline">
+        <div class="brand"><span class="brand-mark">F</span><span>Una celebración especial</span></div>
+        <span>Edición de cumpleaños · 40</span>
+      </header>
+
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-inner">
+          <div class="eyebrow">¡Estás cordialmente invitado!</div>
+          <h1 id="title">Fabián<span>cumple 40</span></h1>
+          <p class="hero-subtitle">Una tarde para celebrar, compartir y pasarla pura vida.</p>
+          <div class="ticket">🤠 &nbsp; Vestimenta vaquera · sombrero opcional <strong>·</strong> ganas de celebrar obligatorias</div>
+        </div>
+      </section>
+
+      <section class="layout" aria-label="Invitación y confirmación">
+        <article class="card">
+          <h2>Nos vemos en la fiesta</h2>
+          <p class="invite-note"><span class="guest-name" id="guestGreeting">Familia invitada</span>, queremos compartir este día con vos. Guardá la fecha y acompañanos a celebrar los 40 de Fabián.</p>
+          <div class="details">
+            <div class="detail"><span class="icon">◷</span><div><b>Fecha y hora</b><span>Sábado 9 de enero de 2027<br />De 2:00 p. m. a 10:00 p. m.</span></div></div>
+            <div class="detail"><span class="icon">⌖</span><div><b>Lugar</b><span>Salón de eventos JJ<br />Aguas Zarcas, San Carlos</span></div></div>
+            <div class="detail"><span class="icon">♧</span><div><b>Para disfrutar</b><span>El lugar cuenta con piscina y cancha de fútbol. Habrá mejenga para organizar un campeonato con premio.</span></div></div>
+            <div class="detail"><span class="icon">♬</span><div><b>Música y diversión</b><span>Festival de canto con premio para el mejor y el peor cantante, karaoke y rato para bailar.</span></div></div>
+            <div class="detail"><span class="icon">✦</span><div><b>Comida y bebidas</b><span>La comida está incluida. Cada persona debe traer sus bebidas.</span></div></div>
+          </div>
+        </article>
+
+        <form class="card rsvp-card" id="rsvpForm">
+          <h2>¿Nos acompañás?</h2>
+          <div class="quota"><span>Tu invitación incluye</span><b><span id="quotaNumber">4</span> personas</b></div>
+          <label for="attendance">¿Podés asistir?</label>
+          <select id="attendance" name="attendance" required>
+            <option value="">Seleccioná una opción</option>
+            <option value="yes">¡Sí, ahí estaré!</option>
+            <option value="no">Esta vez no podré acompañarlos</option>
+          </select>
+          <label for="contactName">Nombre de contacto</label>
+          <input id="contactName" name="contactName" type="text" autocomplete="name" required placeholder="Nombre y apellido" />
+          <p class="hint">Este nombre se usará para identificar tu respuesta en la base de datos automatizada de invitados.</p>
+          <div id="guestFields" hidden>
+            <label for="count">¿Cuántas personas asistirán en total?</label>
+            <select id="count" name="count"></select>
+            <p class="hint">El total incluye a la persona invitada principal y no puede superar el cupo asignado.</p>
+            <label for="names">Nombres de quienes te acompañan</label>
+            <textarea id="names" name="names" placeholder="Escribí los nombres de tus acompañantes"></textarea>
+            <label for="phone">Teléfono de contacto</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Ej. 8888-8888" />
+            <div class="activity-options" aria-label="Actividades para apuntarse">
+              <label class="activity-option"><input type="checkbox" name="mejenga" value="si" /><span><strong>Me apunto a la mejenga</strong><br />Para armar el campeonato de fútbol con premio.</span></label>
+              <label class="activity-option"><input type="checkbox" name="canto" value="si" /><span><strong>Me apunto al festival de canto</strong><br />Habrá premio para el mejor y el peor cantante.</span></label>
+            </div>
+            <p class="hint">También tendremos karaoke y un rato para bailar. ¡Podés sumarte aunque no participés en el festival!</p>
+          </div>
+          <button class="submit" type="submit">Enviar respuesta</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+      <footer class="footer">Con cariño, <strong>Fabián y familia</strong> · ¡Qué dicha celebrar juntos!</footer>
+    </main>
+    <script>
+      // Personalización de la invitación: ?nombre=Familia%20Campos&cupos=4
+      const params = new URLSearchParams(window.location.search);
+      const name = (params.get("nombre") || "Familia invitada").trim().slice(0, 80);
+      const parsedQuota = Number.parseInt(params.get("cupos") || "4", 10);
+      const quota = Number.isFinite(parsedQuota) ? Math.max(1, Math.min(parsedQuota, 12)) : 4;
+      document.getElementById("guestGreeting").textContent = name;
+      document.getElementById("quotaNumber").textContent = quota;
+      const count = document.getElementById("count");
+      for (let number = 1; number <= quota; number += 1) {
+        const option = document.createElement("option");
+        option.value = String(number);
+        option.textContent = `${number} ${number === 1 ? "persona" : "personas"}`;
+        count.append(option);
+      }
+      const attendance = document.getElementById("attendance");
+      const guestFields = document.getElementById("guestFields");
+      attendance.addEventListener("change", () => {
+        guestFields.hidden = attendance.value !== "yes";
+      });
+      document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const status = document.getElementById("status");
+        status.textContent = "¡Gracias! La invitación ya permite registrar tu respuesta. En esta primera vista previa, la respuesta todavía no se envía ni se guarda en la hoja.";
+        status.classList.add("visible");
+      });
+    </script>
+  </body>
+</html>
