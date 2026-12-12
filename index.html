@@ -60,6 +60,7 @@
       .quota { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -2px 0 20px; padding: 13px 15px; border: 1px solid #ddc89f; background: #f4e5c6; color: #634222; font-size: .87rem; }
       .quota b { color: #8b452e; }
       label { display: block; margin: 16px 0 7px; color: #563c25; font-size: .82rem; font-weight: 700; }
+      .website-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
       input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #d4c09b; border-radius: 3px; padding: 11px 12px; color: #392a1a; background: #fffaf0; font: inherit; }
       textarea { min-height: 78px; resize: vertical; }
       input:focus, select:focus, textarea:focus { outline: 2px solid #c18a45; outline-offset: 1px; }
@@ -114,6 +115,7 @@
 
         <form class="card rsvp-card" id="rsvpForm">
           <h2>¿Nos acompañás?</h2>
+          <label class="website-field" aria-hidden="true">No llenar<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
           <div class="quota"><span>Tu invitación incluye</span><b><span id="quotaNumber">4</span> personas</b></div>
           <label for="attendance">¿Podés asistir?</label>
           <select id="attendance" name="attendance" required>
@@ -164,11 +166,46 @@
       attendance.addEventListener("change", () => {
         guestFields.hidden = attendance.value !== "yes";
       });
-      document.getElementById("rsvpForm").addEventListener("submit", (event) => {
+      const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyo4dwPdDopqm1cMLLlUYZ49MhLvt9hAGmQz-L0bvcL9XBfq65shUKZosX4zVNOkegz/exec";
+      const form = document.getElementById("rsvpForm");
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const status = document.getElementById("status");
-        status.textContent = "¡Gracias! La invitación ya permite registrar tu respuesta. En esta primera vista previa, la respuesta todavía no se envía ni se guarda en la hoja.";
+        const submitButton = form.querySelector(".submit");
+        const attending = attendance.value === "yes";
+        const payload = {
+          invitado: name,
+          cupos: quota,
+          asistencia: attendance.value,
+          nombre: document.getElementById("contactName").value.trim(),
+          personas: attending ? Number(count.value) : 0,
+          acompanantes: attending ? document.getElementById("names").value.trim() : "",
+          telefono: attending ? document.getElementById("phone").value.trim() : "",
+          mejenga: attending && form.elements.mejenga.checked,
+          canto: attending && form.elements.canto.checked,
+          website: form.elements.website.value
+        };
+        submitButton.disabled = true;
+        submitButton.textContent = "Enviando…";
+        status.textContent = "Estamos enviando tu respuesta…";
         status.classList.add("visible");
+        try {
+          await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          status.textContent = "¡Gracias! Enviamos tu respuesta. Si necesitás corregirla, podés volver a enviar el formulario o contactar a Fabián.";
+          form.reset();
+          guestFields.hidden = true;
+          count.value = "1";
+        } catch (error) {
+          status.textContent = "No se pudo enviar la respuesta. Revisá tu conexión e intentá nuevamente.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Enviar respuesta";
+        }
       });
     </script>
   </body>
