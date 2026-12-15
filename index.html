@@ -146,7 +146,9 @@
           <div class="status" id="status" role="status" aria-live="polite"></div>
         </form>
       </section>
-      <footer class="footer">Con cariño, <strong>Fabián y famili    <script>
+      <footer class="footer">Con cariño, <strong>Fabián y familia</strong> · ¡Qué dicha celebrar juntos!</footer>
+    </main>
+    <script>
       const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyo4dwPdDopqm1cMLLlUYZ49MhLvt9hAGmQz-L0bvcL9XBfq65shUKZosX4zVNOkegz/exec";
       const params = new URLSearchParams(window.location.search);
       const token = params.get("i") || "";
@@ -233,7 +235,7 @@
           }, { once: true });
         };
         const lookup = document.createElement("script");
-        lookup.src = RSVP_ENDPOINT + "?i=" + encodeURIComponent(token) + "&callback=cargarInvitacion";
+        lookup.src = RSVP_ENDPOINT + "?i=" + encodeURIComponent(token) + "&cb=cargarInvitacion";
         lookup.onerror = () => showInviteError("No se pudo cargar tu invitación. Revisá tu conexión e intentá nuevamente.");
         document.head.append(lookup);
       }
