@@ -130,8 +130,10 @@
             <label for="count">¿Cuántas personas asistirán en total?</label>
             <select id="count" name="count"></select>
             <p class="hint">El total incluye a la persona invitada principal y no puede superar el cupo asignado.</p>
-            <label for="names">Nombres de quienes te acompañan</label>
-            <textarea id="names" name="names" placeholder="Escribí los nombres de tus acompañantes"></textarea>
+            <div id="companionsField">
+              <label for="names">Nombres de quienes te acompañan</label>
+              <textarea id="names" name="names" placeholder="Escribí los nombres de tus acompañantes"></textarea>
+            </div>
             <label for="phone">Teléfono de contacto</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Ej. 8888-8888" />
             <div class="activity-options" aria-label="Actividades para apuntarse">
@@ -144,69 +146,97 @@
           <div class="status" id="status" role="status" aria-live="polite"></div>
         </form>
       </section>
-      <footer class="footer">Con cariño, <strong>Fabián y familia</strong> · ¡Qué dicha celebrar juntos!</footer>
-    </main>
-    <script>
-      // Personalización de la invitación: ?nombre=Familia%20Campos&cupos=4
+      <footer class="footer">Con cariño, <strong>Fabián y famili    <script>
+      const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyo4dwPdDopqm1cMLLlUYZ49MhLvt9hAGmQz-L0bvcL9XBfq65shUKZosX4zVNOkegz/exec";
       const params = new URLSearchParams(window.location.search);
-      const name = (params.get("nombre") || "Familia invitada").trim().slice(0, 80);
-      const parsedQuota = Number.parseInt(params.get("cupos") || "4", 10);
-      const quota = Number.isFinite(parsedQuota) ? Math.max(1, Math.min(parsedQuota, 12)) : 4;
-      document.getElementById("guestGreeting").textContent = name;
-      document.getElementById("quotaNumber").textContent = quota;
+      const token = params.get("i") || "";
+      const greeting = document.getElementById("guestGreeting");
+      const quotaNumber = document.getElementById("quotaNumber");
       const count = document.getElementById("count");
-      for (let number = 1; number <= quota; number += 1) {
-        const option = document.createElement("option");
-        option.value = String(number);
-        option.textContent = `${number} ${number === 1 ? "persona" : "personas"}`;
-        count.append(option);
-      }
       const attendance = document.getElementById("attendance");
       const guestFields = document.getElementById("guestFields");
-      attendance.addEventListener("change", () => {
-        guestFields.hidden = attendance.value !== "yes";
-      });
-      const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyo4dwPdDopqm1cMLLlUYZ49MhLvt9hAGmQz-L0bvcL9XBfq65shUKZosX4zVNOkegz/exec";
+      const companionsField = document.getElementById("companionsField");
       const form = document.getElementById("rsvpForm");
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const status = document.getElementById("status");
-        const submitButton = form.querySelector(".submit");
-        const attending = attendance.value === "yes";
-        const payload = {
-          invitado: name,
-          cupos: quota,
-          asistencia: attendance.value,
-          nombre: document.getElementById("contactName").value.trim(),
-          personas: attending ? Number(count.value) : 0,
-          acompanantes: attending ? document.getElementById("names").value.trim() : "",
-          telefono: attending ? document.getElementById("phone").value.trim() : "",
-          mejenga: attending && form.elements.mejenga.checked,
-          canto: attending && form.elements.canto.checked,
-          website: form.elements.website.value
-        };
-        submitButton.disabled = true;
-        submitButton.textContent = "Enviando…";
-        status.textContent = "Estamos enviando tu respuesta…";
+      const status = document.getElementById("status");
+      const submitButton = form.querySelector(".submit");
+
+      function showInviteError(message) {
+        status.textContent = message;
         status.classList.add("visible");
-        try {
-          await fetch(RSVP_ENDPOINT, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          status.textContent = "¡Gracias! Enviamos tu respuesta. Si necesitás corregirla, podés volver a enviar el formulario o contactar a Fabián.";
-          form.reset();
+        form.querySelectorAll("input, select, textarea, button").forEach((field) => { field.disabled = true; });
+      }
+
+      if (!token) {
+        showInviteError("Este enlace no tiene un código de invitación válido. Pedile a Fabián que te comparta tu enlace personalizado.");
+      } else {
+        status.textContent = "Cargando tu invitación…";
+        status.classList.add("visible");
+        form.querySelectorAll("input, select, textarea, button").forEach((field) => { field.disabled = true; });
+        window.cargarInvitacion = function (invite) {
+          if (!invite || !invite.ok) {
+            showInviteError("El código de esta invitación no es válido. Pedile a Fabián que te envíe el enlace correcto.");
+            return;
+          }
+          const name = String(invite.nombre || "Familia invitada").trim().slice(0, 80);
+          const parsedQuota = Number.parseInt(invite.cupos, 10);
+          const quota = Number.isFinite(parsedQuota) ? Math.max(1, Math.min(parsedQuota, 12)) : 1;
+          greeting.textContent = name;
+          quotaNumber.textContent = String(quota);
+          count.replaceChildren();
+          for (let number = 1; number <= quota; number += 1) {
+            const option = document.createElement("option");
+            option.value = String(number);
+            option.textContent = number + " " + (number === 1 ? "persona" : "personas");
+            count.append(option);
+          }
+          companionsField.hidden = quota === 1;
           guestFields.hidden = true;
-          count.value = "1";
-        } catch (error) {
-          status.textContent = "No se pudo enviar la respuesta. Revisá tu conexión e intentá nuevamente.";
-        } finally {
-          submitButton.disabled = false;
-          submitButton.textContent = "Enviar respuesta";
-        }
-      });
+          status.textContent = "";
+          status.classList.remove("visible");
+          form.querySelectorAll("input, select, textarea, button").forEach((field) => { field.disabled = false; });
+          attendance.addEventListener("change", () => { guestFields.hidden = attendance.value !== "yes"; });
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const attending = attendance.value === "yes";
+            const payload = {
+              token: token,
+              asistencia: attendance.value,
+              nombre: document.getElementById("contactName").value.trim(),
+              personas: attending ? Number(count.value) : 0,
+              acompanantes: attending && quota > 1 ? document.getElementById("names").value.trim() : "",
+              telefono: attending ? document.getElementById("phone").value.trim() : "",
+              mejenga: attending && form.elements.mejenga.checked,
+              canto: attending && form.elements.canto.checked,
+              website: form.elements.website.value
+            };
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando…";
+            status.textContent = "Estamos enviando tu respuesta…";
+            status.classList.add("visible");
+            try {
+              await fetch(RSVP_ENDPOINT, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+              });
+              status.textContent = "¡Gracias! Enviamos tu respuesta. Si necesitás corregirla, podés volver a enviar el formulario o contactar a Fabián.";
+              form.reset();
+              guestFields.hidden = true;
+              count.value = "1";
+            } catch (error) {
+              status.textContent = "No se pudo enviar la respuesta. Revisá tu conexión e intentá nuevamente.";
+            } finally {
+              submitButton.disabled = false;
+              submitButton.textContent = "Enviar respuesta";
+            }
+          }, { once: true });
+        };
+        const lookup = document.createElement("script");
+        lookup.src = RSVP_ENDPOINT + "?i=" + encodeURIComponent(token) + "&callback=cargarInvitacion";
+        lookup.onerror = () => showInviteError("No se pudo cargar tu invitación. Revisá tu conexión e intentá nuevamente.");
+        document.head.append(lookup);
+      }
     </script>
   </body>
 </html>
