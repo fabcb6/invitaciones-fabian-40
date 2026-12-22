@@ -73,6 +73,8 @@
       .submit:disabled { cursor: not-allowed; opacity: .6; }
       .status { display: none; margin-top: 13px; padding: 12px; border-left: 3px solid #a97131; background: #f0dfbd; color: #604420; font-size: .84rem; line-height: 1.5; }
       .status.visible { display: block; }
+      .status[data-state="error"] { border-left-color: #a63d30; background: #f7d9d1; color: #6e241b; }
+      .status[data-state="pending"] { border-left-color: #a97131; }
       .footer { padding: 25px 8px 0; text-align: center; color: #9d8a72; font-size: .75rem; }
       .footer strong { color: var(--gold); font-weight: 500; }
       @media (max-width: 720px) {
@@ -209,22 +211,27 @@
           };
           submitButton.disabled = true;
           submitButton.textContent = "Enviando…";
-          status.textContent = "Estamos enviando tu respuesta…";
+          status.textContent = "Enviando tu respuesta a Google…";
           status.classList.add("visible");
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 15000);
           try {
             await fetch(RSVP_ENDPOINT, {
               method: "POST",
               mode: "no-cors",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: controller.signal
             });
-            status.textContent = "¡Gracias! Enviamos tu respuesta. Si necesitás corregirla, podés volver a enviar el formulario o contactar a Fabián.";
-            form.reset();
-            guestFields.hidden = true;
-            if (quota > 0) count.value = "1";
+            status.textContent = "Solicitud enviada. Google no permite confirmar desde esta página si quedó guardada. Si necesitás asegurarte, contactá a Fabián antes de volver a enviarla.";
+            status.dataset.state = "pending";
           } catch (error) {
-            status.textContent = "No se pudo enviar la respuesta. Revisá tu conexión e intentá nuevamente.";
+            status.textContent = error.name === "AbortError"
+              ? "La conexión tardó demasiado y no pudimos confirmar el envío. Revisá tu conexión e intentá nuevamente."
+              : "No se pudo conectar para enviar la respuesta. Revisá tu conexión e intentá nuevamente.";
+            status.dataset.state = "error";
           } finally {
+            clearTimeout(timeout);
             submitButton.disabled = false;
             submitButton.textContent = "Enviar respuesta";
           }
